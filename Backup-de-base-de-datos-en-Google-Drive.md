@@ -12,3 +12,10 @@ We’ll start with installing Spatie’s backup package:
 
 `$ composer require spatie/laravel-backup`
 
+If you have auto-discover of or an older Laravel version, register the service provider your self in the config/app.php:
+
+`'providers' => [
+     ...
+     Spatie\Backup\BackupServiceProvider::class
+]`
+
