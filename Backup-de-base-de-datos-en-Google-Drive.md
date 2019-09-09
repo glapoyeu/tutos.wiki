@@ -157,6 +157,30 @@ Thats it, you should now have automatic backups to your Google Drive in combinat
 
 ![1](uploads/655912ec91e0bdf77b23a22bde0dd93b/1.PNG)  
 
+## Cronjob for automatic backups
+
+File `app/Console/Kernel.php` see:  
+
+```
+protected function schedule(Schedule $schedule)
+    {
+        // Backups (to Google Drive)
+        $schedule->command('backup:run --only-db')->cron('*/20 06-22 * * *');
+    }
+```  
+The database backup runs every 20 minutes between 6:00 AM and 10 PM.  
+
+Now we are going to create a scheduled task on the linux server by running the following `script.sh`  
+
+```
+#!/bin/sh
+cd /var/www/html/your_app
+php artisan schedule:run 2>/dev/null
+```
+The first line indicates that it is a bash shell script, the second line is the application directory and the third line is the Laravel task execution command.  Por ultimo si fallara el script enviaria los errores a `/dev/null`
+
+
+
 ## Resolving possible errors  
 
 If you encounter an error “File not found” you might want to set the name to a empty string inside the backup configuration file.  
