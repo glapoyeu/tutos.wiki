@@ -99,3 +99,22 @@ We will first have to get a Client ID and client secret.
 Start by creating a new project at the dropdown at the top:
 
 ![1](uploads/7f3bab3ef8c28a8960414b7214f03c42/1.PNG)
+
+After you enter a name, it takes a few seconds before the project is successfully created on the server.
+Make sure you have the project selected at the top.
+Then go to Library and click on “Drive API” under “Google Apps APIs”:
+
+![1](uploads/2cd14680584496e06a85b490c48b5de6/1.PNG)
+
+And then enable the Google Drive API.
+Then, go to “Credentials” and click on the tab “OAuth Consent Screen”. Fill in a “Product name shown to users” and Save it. Don’t worry about the other fields, you can leave these blank as they are not required for this tutorial.
+
+![1](uploads/f3985598a5e3be87b91bbe670c3965e6/1.PNG)
+
+Then go back to Credentials, click the button that says “Create Credentials” and select “OAuth Client ID”.
+
+![1](uploads/4f30b284e372a8f97594b80da3981f30/1.PNG)
+
+Choose “Web Application” and give it a name.
+Enter your “Authorized redirect URIs”, preferably your test URL (http://mysite.dev) and your production URL (https://mysite.com) — or create a separate production key later.
+Also add https://developers.google.com/oauthplayground temporarily, because you will need to use that in the next step.
