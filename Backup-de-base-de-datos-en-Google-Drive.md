@@ -188,7 +188,7 @@ Code result
 ### Solution folder id to drive
 Change value `APP_URL`to `GOOGLE_DRIVE_FOLDER_ID` on file `laravel-backup.php from` name to monitor backups  
 
-Code result from file `laravel-backup.php from`
+Code result from file `laravel-backup.php`
 ```
 <?php
 
