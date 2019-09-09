@@ -205,7 +205,7 @@ return [
 ```
 ## Notifications on mail when backup has failed
 
-On file `laravel-backup.php from` configure the mail receive notifications.  
+On file `laravel-backup.php` configure the mail receive notifications.  
 
 ```
 'events' => [
