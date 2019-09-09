@@ -128,3 +128,20 @@ In the top right corner, click the settings icon, check “Use your own OAuth cr
 
 ![1](uploads/ca688e93e84c4e91e0e42ab5b86883f0/1.PNG)
 
+In step 1 on the left, scroll to “Drive API v3”, expand it and check each of the scopes.  
+
+![1](uploads/72d2771236bf4d4091e1758cb8ad679a/1.PNG)
+
+Click “Authorize APIs” and allow access to your account when prompted.  
+When you get to step 2, check “Auto-refresh the token before it expires” and click “Exchange authorization code for tokens”.  
+
+![1](uploads/c69726a1d8ad27dae5f703543c044bed/1.PNG)  
+
+When you get to step 3, click on step 2 again and you should see your refresh token.  
+![1](uploads/c45d452929135403ef04be2a28cd3394/1.PNG)  
+
+Add this refresh token to your .env file under:  
+**GOOGLE_DRIVE_REFRESH_TOKEN**  
+**Getting the folder ID in Google Drive where to store too**
+If you want to store files in your Google Drive root directory, then the folder ID can be `null`. Else go into your Drive and create a folder.  
+Because Google Drive allows for duplicate names, it identifies each file and folder with a unique ID. If you open your folder, you will see the Folder ID in the URL.
