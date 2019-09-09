@@ -116,14 +116,14 @@ Then go back to Credentials, click the button that says “Create Credentials”
 ![1](uploads/4f30b284e372a8f97594b80da3981f30/1.PNG)
 
 Choose “Web Application” and give it a name.
-Enter your “Authorized redirect URIs”, preferably your test URL (http://mysite.dev) and your production URL (https://mysite.com) — or create a separate production key later.
+Enter your “Authorized redirect URIs”, preferably your test URL (http://mysite.dev) and your production URL (https://mysite.com) — or create a separate production key later.  
 **Also add https://developers.google.com/oauthplayground temporarily, because you will need to use that in the next step.**
 
 ![1](uploads/1ac5ae9a887c30080d478275ba474281/1.PNG)
 
-**Click Create and take note of your Client ID and Client Secret.**
-Now head to https://developers.google.com/oauthplayground.
-**Make sure you added this URL to your Authorized redirect URIs in the previous step.**
+**Click Create and take note of your Client ID and Client Secret.**  
+Now head to https://developers.google.com/oauthplayground.  
+**Make sure you added this URL to your Authorized redirect URIs in the previous step.**  
 In the top right corner, click the settings icon, check “Use your own OAuth credentials” and paste your Client ID and Client Secret.
 
 ![1](uploads/ca688e93e84c4e91e0e42ab5b86883f0/1.PNG)
