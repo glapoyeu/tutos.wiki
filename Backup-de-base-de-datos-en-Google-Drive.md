@@ -179,7 +179,7 @@ Now we are going to create a scheduled task on the linux server by running the f
 cd /var/www/html/your_app
 php artisan schedule:run 2>/dev/null
 ```
-The first line indicates that it is a bash shell script, the second line is the application directory and the third line is the Laravel task execution command.  Por ultimo si fallara el script enviaria los errores a `/dev/null`
+The first line indicates that it is a bash shell script, the second line is the application directory and the third line is the Laravel task execution command.  Finally, if the script fails, it will send the errors to `/dev/null`
 
 Give permission 700  
 
@@ -199,10 +199,12 @@ The "x" in the owner's permission group (rwx) indicates that it can be executed.
 >  Example for Linux server ubuntu 16.04
 Check if cron is running  
 
-`systemctl status cron`
+`#> systemctl status cron`
 
-If it is running we continue but verify the installation and configuration of cron in linux ubuntu
-[Install cron ubuntu 16.04](https://www.howtoinstall.co/es/ubuntu/xenial/cron "Install cron ubuntu 16.04")
+If it is running we continue but verify the installation and configuration of cron in linux ubuntu 
+ 
+[Install cron ubuntu 16.04](https://www.howtoinstall.co/es/ubuntu/xenial/cron "Install cron ubuntu 16.04") 
+ 
 [Configurar crontab ubuntu 16.04](https://lists.ubuntu.com/archives/ubuntu-es/2016-June/053348.html "Configurar crontab ubuntu 16.04")
 
 If the service was not configured to start from the beginning, it would be enough to add it with the command
@@ -221,6 +223,14 @@ Finally restart the cron service
 
 `#> systemctl restart cron`
 
+Summarizing the above and considering other crontab options:  
+
+```
+$> crontab file.cron (set the file.cron as the user's crontab)
+$> crontab -e           (will open the preset editor where you can create or edit the crontab file)   
+$> crontab -l           (list the user's current crontab, their cron tasks)
+$> crontab -r           (delete the user's current crontab)
+```
 
 ## Resolving possible errors  
 
@@ -331,6 +341,6 @@ On file `laravel-backup.php` configure the mail receive notifications.
 
 [Mysql dump on connections"](https://github.com/spatie/laravel-backup/issues/390 "Mysql dump on connections")
 
-[Manual basico de cron](https://www.linuxtotal.com.mx/?cont=info_admon_006 "Manual basico de cron")
+[Basic cron manual](https://www.linuxtotal.com.mx/?cont=info_admon_006 "Basic cron manual")
 
 
