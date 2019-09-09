@@ -186,6 +186,34 @@ Code result
 ```
 
 ### Solution folder id to drive
+#### Error
+When I run `php artisan backup:run` I get the following error:  
+
+```
+{
+    "error": {
+         "errors": [
+             {
+                 "domain": "global",
+                 "reason": "notFound",
+                 "message": "File not found: .",
+                 "locationType": "parameter",
+                 "location": "fileId"
+            }
+        ],
+        "code": 404,
+        "message": "File not found: ."
+    }
+}
+```
+
+#### Solution
+
+It's was set at the default which is `'name' => env('APP_URL')`,  
+The value in the `.env `file was `APP_URL=http://localhost`  
+
+I changed this to the FQDN of my server which is an Authorized redirect URI listed in the google drive api for my app.  
+
 Change value `APP_URL`to `GOOGLE_DRIVE_FOLDER_ID` on file `laravel-backup.php from` name to monitor backups  
 
 Code result from file `laravel-backup.php`
@@ -233,3 +261,9 @@ On file `laravel-backup.php` configure the mail receive notifications.
 [Package Official](https://github.com/spatie/laravel-backup "Package Official")
 
 [Documentation Official](https://docs.spatie.be/laravel-backup/v3/ "Documentation official")
+
+[Error file not found](https://github.com/spatie/laravel-backup/issues/468 "Error folder not found")
+
+[Mysql dump on connections"](https://github.com/spatie/laravel-backup/issues/390 "Mysql dump on connections")
+
+
