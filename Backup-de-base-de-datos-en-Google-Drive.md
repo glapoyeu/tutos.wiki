@@ -170,7 +170,9 @@ protected function schedule(Schedule $schedule)
 ```  
 The database backup runs every 20 minutes between 6:00 AM and 10 PM.  
 
-Now we are going to create a scheduled task on the linux server by running the following `script.sh`  
+### Enter your server via console and do the following
+
+Now we are going to create a scheduled task on the linux server by running the following `script.sh`. and save it in `usr/bin `. 
 
 ```
 #!/bin/sh
@@ -179,6 +181,45 @@ php artisan schedule:run 2>/dev/null
 ```
 The first line indicates that it is a bash shell script, the second line is the application directory and the third line is the Laravel task execution command.  Por ultimo si fallara el script enviaria los errores a `/dev/null`
 
+Give permission 700  
+
+`#> chmod 700 usr/bin/script.sh`  
+
+Verify the permissions  
+
+```
+#> ls -l script.sh
+-rwx------ 1 root root 0 Jul  20 09:30 script.sh
+```
+
+The "x" in the owner's permission group (rwx) indicates that it can be executed.  
+
+### Work with crontab
+
+>  Example for Linux server ubuntu 16.04
+Check if cron is running  
+
+`systemctl status cron`
+
+If it is running we continue but verify the installation and configuration of cron in linux ubuntu
+[Install cron ubuntu 16.04](https://www.howtoinstall.co/es/ubuntu/xenial/cron "Install cron ubuntu 16.04")
+[Configurar crontab ubuntu 16.04](https://lists.ubuntu.com/archives/ubuntu-es/2016-June/053348.html "Configurar crontab ubuntu 16.04")
+
+If the service was not configured to start from the beginning, it would be enough to add it with the command
+
+`#> chkconfig --level 35 crond on`
+
+Directly generate the crontab file for the `root `user with the command:
+
+`$> crontab -e`  
+
+And add the following line in the open cron file  
+
+*/20 06-22 * * * /usr/bin/script.sh
+
+Finally restart the cron service
+
+`#> systemctl restart cron`
 
 
 ## Resolving possible errors  
@@ -289,5 +330,7 @@ On file `laravel-backup.php` configure the mail receive notifications.
 [Error file not found](https://github.com/spatie/laravel-backup/issues/468 "Error folder not found")
 
 [Mysql dump on connections"](https://github.com/spatie/laravel-backup/issues/390 "Mysql dump on connections")
+
+[Manual basico de cron](https://www.linuxtotal.com.mx/?cont=info_admon_006 "Manual basico de cron")
 
 
