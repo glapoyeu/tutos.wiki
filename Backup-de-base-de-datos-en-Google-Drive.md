@@ -174,7 +174,16 @@ On file `.env` add enviroment variable
 
 `MYSQLDUMP_PATH=C:\xampp\mysql\bin` // This environment variable must be changed in the production or test environment  
 
-And `config/database.php` on connections list for your selected connection add the keys `dump_command_path` and set value from environment variable `MYSQLDUMP_PATH`, `dump_command_timeout` and set timeout on minutes or seconds and set value true this key `dump_using_single_transaction`
+And `config/database.php` on connections list for your selected connection add the keys `dump_command_path` and set value from environment variable `MYSQLDUMP_PATH`, `dump_command_timeout` and set timeout on minutes or seconds and set value true this key `dump_using_single_transaction`  
+
+Code result
+
+```
+'mysql' => [
+   'dump_command_path' => env('MYSQLDUMP_PATH'), // only the path, so without 'mysqldump' or 'pg_dump'
+   'dump_command_timeout' => 60 * 5, // 5 minute timeout
+   'dump_using_single_transaction' => true, // perform dump using a s
+```
 
 ### Solution folder id to drive
 
