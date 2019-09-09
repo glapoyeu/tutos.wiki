@@ -97,3 +97,5 @@ Getting these variables will require us to create an application in Google, this
 Go to the google console: [https://console.developers.google.com/](URL "https://console.developers.google.com/")
 We will first have to get a Client ID and client secret.
 Start by creating a new project at the dropdown at the top:
+
+![1](uploads/7f3bab3ef8c28a8960414b7214f03c42/1.PNG)
