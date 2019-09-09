@@ -1,4 +1,4 @@
-# Laravel — Backup database to your Google Drive
+![logo](uploads/cea5b8f48067d4ee60b006fdd70e55fa/logo.png)# Laravel — Backup database to your Google Drive
 Backups are important, period. You will be needing these once your server or server provider suddenly dies. In this tutorial I will cover how to setup Google Drive backup, with Spatie’s backup package, Googles Flysystem and Laravel.
 ## Requirements
 * Laravel installation
