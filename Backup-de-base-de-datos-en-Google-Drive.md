@@ -169,7 +169,12 @@ If you encounter an error “File not found” you might want to set the name to
 
 ## Errors and solutions
 
-### Solution mysqldump
+### Solution mysqldump  
+On file `.env` add enviroment variable  
+
+`MYSQLDUMP_PATH=C:\xampp\mysql\bin` // This environment variable must be changed in the production or test environment  
+
+And `config/database.php` on connections list for your selected connection add the keys `dump_command_path` and set value from environment variable `MYSQLDUMP_PATH`, `dump_command_timeout` and set timeout on minutes or seconds and set value true this key `dump_using_single_transaction`
 
 ### Solution folder id to drive
 
