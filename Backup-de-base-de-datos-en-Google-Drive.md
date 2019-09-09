@@ -167,6 +167,18 @@ If you encounter an error “File not found” you might want to set the name to
 'name' => env('GOOGLE_DRIVE_FOLDER_ID', ''),
 ```
 
+## Errors and solutions
+
+### Solution mysqldump
+
+### Solution folder id to drive
+
+
+
 ## Resources and special thanks
 
-[Dennis Smink](https://medium.com/@dennissmink/laravel-backup-database-to-your-google-drive-f4728a2b74bd "very good")
+[Dennis Smink](https://medium.com/@dennissmink/laravel-backup-database-to-your-google-drive-f4728a2b74bd "Special thanks")  
+
+[Package Official](https://github.com/spatie/laravel-backup "Package Official")
+
+[Documentation Official](https://docs.spatie.be/laravel-backup/v3/ "Documentation official")
