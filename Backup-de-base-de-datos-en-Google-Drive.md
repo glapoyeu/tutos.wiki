@@ -217,7 +217,7 @@ Directly generate the crontab file for the `root `user with the command:
 
 And add the following line in the open cron file  
 
-*/20 06-22 * * * /usr/bin/script.sh
+`*/20 06-22 * * * /usr/bin/script.sh`
 
 Finally restart the cron service
 
