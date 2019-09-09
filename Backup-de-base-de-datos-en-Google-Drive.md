@@ -186,8 +186,23 @@ Code result
 ```
 
 ### Solution folder id to drive
+Change value `APP_URL`to `GOOGLE_DRIVE_FOLDER_ID` on file `laravel-backup.php from` name to monitor backups  
 
+Code result from file `laravel-backup.php from`
+```
+<?php
 
+return [
+
+    'backup' => [
+
+        /*
+         * The name of this application. You can use this name to monitor
+         * the backups.
+         */
+        'name' => env('GOOGLE_DRIVE_FOLDER_ID'),
+        ...
+```
 
 ## Resources and special thanks
 
