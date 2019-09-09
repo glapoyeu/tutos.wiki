@@ -145,3 +145,25 @@ Add this refresh token to your .env file under:
 **Getting the folder ID in Google Drive where to store too**
 If you want to store files in your Google Drive root directory, then the folder ID can be `null`. Else go into your Drive and create a folder.  
 Because Google Drive allows for duplicate names, it identifies each file and folder with a unique ID. If you open your folder, you will see the Folder ID in the URL.
+
+![1](uploads/96079d46f73c09f542a68653ee611e8c/1.PNG)
+
+You can add this URL in your `.env` file under the **GOOGLE_DRIVE_FOLDER_ID** variable. As said before, if you do not enter a ID it will store to the root.  
+Now lets check to see if it actually works, run this command to see if it worked:  
+
+`backup:run --only-db`  
+
+Thats it, you should now have automatic backups to your Google Drive in combination with the backup package from Spatie, and the Flysystem driver from Google. This will look like this:  
+
+![1](uploads/655912ec91e0bdf77b23a22bde0dd93b/1.PNG)  
+
+## Resolving possible errors  
+
+If you encounter an error “File not found” you might want to set the name to a empty string inside the backup configuration file.  
+
+`config/backup.php`  
+
+```
+'name' => env('GOOGLE_DRIVE_FOLDER_ID', ''),
+```
+
