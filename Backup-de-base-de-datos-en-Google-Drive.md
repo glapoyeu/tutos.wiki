@@ -203,6 +203,28 @@ return [
         'name' => env('GOOGLE_DRIVE_FOLDER_ID'),
         ...
 ```
+## Notifications on mail when backup has failed
+
+On file `laravel-backup.php from` configure the mail receive notifications.  
+
+```
+'events' => [
+            'whenBackupWasSuccessful'     => ['log'],
+            'whenCleanupWasSuccessful'    => ['log'],
+            'whenHealthyBackupWasFound'   => ['log'],
+            'whenBackupHasFailed'         => ['log', 'mail'],
+            'whenCleanupHasFailed'        => ['log', 'mail'],
+            'whenUnhealthyBackupWasFound' => ['log', 'mail'],
+        ],
+
+        /*
+         * Here you can specify how emails should be sent.
+         */
+        'mail' => [
+            'from' => 'mail@mail.com',
+            'to' => 'mailreceive@mail.com',
+        ],
+```
 
 ## Resources and special thanks
 
