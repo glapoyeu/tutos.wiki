@@ -18,6 +18,9 @@ Aplicar mora por mensualidades vencidas, cada mes debe tener una fecha de vencim
 
 ### Cargos del estudiante
 - Monto de mora
+- Dias vencidos
+- Total Mora
+- Fecha vencimiento
 
 ### Detalle de recibo
 - Concepto mora(monto)
