@@ -11,16 +11,17 @@ Aplicar mora por mensualidades vencidas, cada mes debe tener una fecha de vencim
 
 ## Campos
 ### Cargos
-- Dia / Fecha de vencimiento
+- Dia de vencimiento
 - Frecuencia de vencimiento (día, semana, mes, año)
 - Monto por frecuencia
 - Estado de la mora (available, disable)
 
 ### Cargos del estudiante
-- Monto de mora
-- Dias vencidos
-- Total Mora
-- Fecha vencimiento
+- Fecha vencimiento del ciclo inscrito	
+- Fecha pago
+- Frecuencia aplicada
+- Monto por frecuencia aplicada
+
 
 ### Detalle de recibo
 - Concepto mora(monto)
