@@ -21,6 +21,7 @@ Aplicar mora por mensualidades vencidas, cada mes debe tener una fecha de vencim
 - Fecha realizo el pago
 - Frecuencia aplicada
 - Monto por frecuencia aplicada
+- Monto de mora pagado
 
 
 ### Detalle de recibo
